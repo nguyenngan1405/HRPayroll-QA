@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {demoLateRows} from '../03_BACKEND_API/lib/calculations/demo-late.mjs';
+const employee={block:'office',work_type:'full_time'},config={demo_late_policy:true};
+const row=(d,late,extra={})=>({work_date:d,shift:'HC',check_in:'08:01',check_out:'17:30',late_minutes:late,standard_minutes:480,regular_minutes:480-late,status:'late',...extra});
+process.env.HRPAYROLL_ENVIRONMENT='demo';
+for(const [late,penalty,days] of [[0,0,1],[1,0,1],[5,0,1],[6,30000,1],[30,30000,1],[31,0,.75],[90,0,.75],[91,0,.5]])test(`Mốc ${late} phút`,()=>{const r=demoLateRows([row('2026-09-03',late)],employee,config);assert.equal(r.penalty,penalty);assert.equal(r.rows[0].work_day,days);});
+test('Lần thứ tư, kể cả qua kỳ công',()=>{const prior=[1,2,3].map(d=>row(`2026-09-0${d}`,3));assert.equal(demoLateRows([row('2026-09-26',5)],employee,config,prior).penalty,30000);});
+test('Đặt lại tháng',()=>{const prior=[1,2,3].map(d=>row(`2026-09-0${d}`,3));assert.equal(demoLateRows([row('2026-10-01',5)],employee,config,prior).penalty,0);});
+test('Giải trình được duyệt',()=>assert.equal(demoLateRows([row('2026-09-03',100,{demo_explanation_approved:true})],employee,config).rows[0].work_day,1));
+test('Không áp dụng công nhân',()=>assert.equal(demoLateRows([row('2026-09-03',20)],{block:'production'},config).penalty,0));
+test('Không áp dụng môi trường thật',()=>{process.env.HRPAYROLL_ENVIRONMENT='production';assert.equal(demoLateRows([row('2026-09-03',20)],employee,config).penalty,0);});

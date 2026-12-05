@@ -1,0 +1,45 @@
+{
+  "name": "hrpayroll",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HRPayroll - quản lý nhân sự, chấm công và tính lương (bảo hiểm, thuế TNCN, đối soát, phân quyền)",
+  "scripts": {
+    "start": "node 06_CONG_CU/chay_fullstack.mjs",
+    "dev": "node 06_CONG_CU/chay_fullstack.mjs --dev",
+    "reset:local": "node 06_CONG_CU/chay_fullstack.mjs --reset",
+    "setup:frontend": "npm ci --prefix 04_FRONTEND_WEB",
+    "build": "npm run build --prefix 04_FRONTEND_WEB",
+    "preview": "netlify dev",
+    "deploy": "netlify deploy --prod --no-build",
+    "qa": "node 05_KIEM_THU/chay_tat_ca.mjs",
+    "test:offline": "node 05_KIEM_THU/01_cau_truc_csdl.test.mjs && node 05_KIEM_THU/02_tinh_luong.test.mjs && node 05_KIEM_THU/03_adapter_csdl.test.mjs && node 05_KIEM_THU/04_nghiep_vu_va_phan_quyen.test.mjs && node --test 05_KIEM_THU/13_tinh_luong_ky_cong.test.mjs 05_KIEM_THU/14_bao_mat_rbac.test.mjs",
+    "test:payroll-regression": "node 05_KIEM_THU/05_hoi_quy_tinh_luong.test.mjs",
+    "test:srs": "node 05_KIEM_THU/06_nghiem_thu_srs_55_ca.test.mjs",
+    "test:realdb": "node 05_KIEM_THU/07_csdl_postgresql_that.test.mjs",
+    "seed:demo": "node 06_CONG_CU/tao_du_lieu_demo.mjs",
+    "db:bundle": "node 06_CONG_CU/gop_schema_sql.mjs",
+    "test:regression-business": "node 05_KIEM_THU/08_hoi_quy_nghiep_vu.test.mjs",
+    "test:history-repair": "node --test 05_KIEM_THU/10_sua_du_lieu_lich_su.test.mjs",
+    "test:all": "node 05_KIEM_THU/test-all.mjs",
+    "setup:browser": "npm install --prefix 05_KIEM_THU/browser --no-audit --no-fund && npm exec --prefix 05_KIEM_THU/browser -- playwright install chromium",
+    "test:quality": "node --test 05_KIEM_THU/11_quality.test.mjs",
+    "test:mutation": "node 05_KIEM_THU/mutation.mjs",
+    "test:coverage": "c8 --all --src 03_BACKEND_API --include '03_BACKEND_API/**/*.mjs' --reporter text --reporter json-summary --reporter json --report-dir qa-results/coverage node 05_KIEM_THU/coverage-all.mjs",
+    "test:payroll-period": "node --test 05_KIEM_THU/13_tinh_luong_ky_cong.test.mjs",
+    "test:security": "node --test 05_KIEM_THU/14_bao_mat_rbac.test.mjs 05_KIEM_THU/20_bao_mat_sau.test.mjs",
+    "test:business": "node --test 05_KIEM_THU/16_bao_hiem_luong.test.mjs 05_KIEM_THU/17_thue_tncn.test.mjs 05_KIEM_THU/18_nghiep_vu_mo_rong.test.mjs 05_KIEM_THU/21_api_mo_rong.test.mjs 05_KIEM_THU/22_sua_lich_su_mock.test.mjs 05_KIEM_THU/23_nhanh_don_vi.test.mjs 05_KIEM_THU/24_nhanh_api_am.test.mjs 05_KIEM_THU/25_nhanh_doi_soat.test.mjs 05_KIEM_THU/26_ca_kip_cham_cong.test.mjs 05_KIEM_THU/27_quy_trinh_bang_luong.test.mjs 05_KIEM_THU/28_hop_dong_tai_khoan.test.mjs 05_KIEM_THU/30_ky_cong_cham_cong.test.mjs 05_KIEM_THU/31_cham_cong_dong_ho_gia.test.mjs 05_KIEM_THU/32_hop_dong_vung_luong.test.mjs 05_KIEM_THU/33_bao_cao_phep_luong.test.mjs 05_KIEM_THU/34_doi_chieu_phap_ly.test.mjs 05_KIEM_THU/35_phan_quyen_ho_so.test.mjs 05_KIEM_THU/36_ot_mien_thue.test.mjs 05_KIEM_THU/37_gioi_han_lam_them.test.mjs 05_KIEM_THU/38_doi_soat_tinh_lai.test.mjs 05_KIEM_THU/39_bao_hiem_dn_chinh_sach.test.mjs 05_KIEM_THU/40_duyet_don_hop_dong.test.mjs 05_KIEM_THU/41_bao_hiem_hop_dong_dac_biet.test.mjs 05_KIEM_THU/42_nhanh_hop_dong_ca_phep.test.mjs 05_KIEM_THU/43_bang_luong_bo_loc.test.mjs 05_KIEM_THU/44_phep_nam_quyet_toan_thue_an_ca.test.mjs",
+    "check:netlify": "node 06_CONG_CU/kiem_tra_netlify.mjs",
+    "test:live": "node 05_KIEM_THU/browser/live.mjs"
+  },
+  "dependencies": {
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3",
+    "embedded-postgres": "17.12.0-beta.19"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

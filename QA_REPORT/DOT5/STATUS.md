@@ -1,0 +1,5 @@
+# Đợt 5 — RC chưa nghiệm thu
+Nguồn: HRPayroll_V26_Dot4_Da_Sua(1).zip. ZIP đầu vào không chứa QA_REPORT đợt 4; không thể xác minh báo cáo đó từ ZIP.
+Đã sửa: ghi nhận ngày thực trả khác ngày dự kiến qua audit, cảnh báo cần đối soát, báo cáo quyết toán chỉ lấy kỳ đã xác nhận trả, dùng tháng lịch cho điều kiện hợp đồng 3 tháng. Không sửa dòng lương đã phát hành. Chưa có quy trình duyệt và xử lý chênh lệch thuế hoàn chỉnh; không dùng báo cáo tạm để nộp thuế. Dữ liệu lịch sử thiếu chứng từ cần đối soát và nhập chứng từ thật, không tự sinh.
+Kiểm thử: xem targeted.log, regression.log, test-all.log (lần chạy trước cập nhật fixture hồi quy) và qa-results. npm ci offline thất bại ENOTCACHED. PostgreSQL, frontend build, Playwright, coverage, môi trường thật chưa xác minh. Các lỗi khác trong test-all chưa xử lý.
+Chưa hoàn thành: nghỉ việc, OT, chuyển phòng, khôi phục chủ sở hữu, ma trận 52 yêu cầu, đối soát độc lập 200 hồ sơ, đối chiếu pháp luật, đồng bộ ba DOCX, kiểm thử 8 vai trò, sao lưu triển khai. Không tuyên bố FINAL.

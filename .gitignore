@@ -1,0 +1,40 @@
+# Secrets / environment
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Local databases / runtime logs (no local DB bundled)
+*.log
+backend/hrpayroll_local.db
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+qa-results/
+
+# QA output (generated)
+.hrp-qa-*/
+KET_QUA_KIEM_NGHIEM_*.zip
+srs-audit-results.json
+
+# Du lieu local cua npm start (chi demo)
+.du-lieu-local/
+coverage/

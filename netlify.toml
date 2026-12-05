@@ -1,0 +1,25 @@
+[build]
+  base = "."
+  command = "npm ci --prefix 04_FRONTEND_WEB && npm run build"
+  publish = "04_FRONTEND_WEB/dist"
+
+[functions]
+  directory = "03_BACKEND_API"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[dev]
+  command = "npm run dev --prefix 04_FRONTEND_WEB"
+  targetPort = 5173
+  port = 8888
+  autoLaunch = false
